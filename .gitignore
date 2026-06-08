@@ -1,0 +1,17 @@
+data/raw/
+data/processed/
+models/*.pth
+models/checkpoints/
+models/backups/
+models/*.log
+models/threshold.json
+.venv/
+.idea/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.ipynb_checkpoints/
+*.egg-info/
+dist/
+build/

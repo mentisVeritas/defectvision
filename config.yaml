@@ -1,0 +1,57 @@
+# DefectVision configuration — MVTec AD cable only.
+
+data:
+  category: "cable"         # fixed — only MVTec AD cable in this project
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  img_size: 256
+  train_split: 0.85
+  val_split: 0.15
+
+augmentation:
+  horizontal_flip: true
+  vertical_flip: false       # cable orientation matters
+  rotation: 3                # small — preserve wire structure
+  brightness: 0.05
+  contrast: 0.05
+
+model:
+  name: "DefectVisionAE"
+  architecture: "conv_ae"    # production: conv_ae | experimental: unet
+  base_channels: 32
+  latent_dim: 256
+
+training:
+  epochs: 150
+  batch_size: 16
+  learning_rate: 0.0001
+  optimizer: "adam"
+  device: "auto"
+  resume: true
+  checkpoint_dir: "models/checkpoints"
+  save_every: 0
+  early_stopping_patience: 25
+  grad_clip_norm: 1.0
+  loss:
+    mse_weight: 1.0
+    ssim_weight: 0.1
+  lr_scheduler:
+    enabled: true
+    factor: 0.5
+    patience: 8
+    min_lr: 0.000001
+
+evaluation:
+  model_path: "models/conv_ae_best.pth"
+  score_method: topk
+  topk_percent: 20
+  threshold: auto
+  report_balanced: true
+  max_total_errors: 12
+  threshold_percentile: 90
+  baseline_path: "models/baseline_best.pth"
+
+app:
+  port: 8501
+  model_path: "models/conv_ae_best.pth"
+  threshold: auto
